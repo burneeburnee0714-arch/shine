@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Чат · Малчин эрүүл мэнд{% endblock %}
+{% block content %}
+<div class="gpt">
+  <div class="gpt-top">
+    <span class="gpt-title">🐑 AI зөвлөх</span>
+    <button id="newChat" type="button" class="gpt-new">+ Шинэ яриа</button>
+  </div>
+
+  <div id="messages" class="gpt-messages">
+    <div id="welcome" class="gpt-welcome">
+      <div class="gpt-logo">🐑</div>
+      <h2>Танд яаж туслах вэ?</h2>
+      <p>Мал маллагаа, малын өвчин, өвөлжилт, төл маллагааны талаар асуугаарай.</p>
+      <div class="gpt-sugs">
+        {% for s in suggestions %}<button type="button" class="sug">{{ s }}</button>{% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="gpt-inputwrap">
+    <div class="gpt-input">
+      <textarea id="input" rows="1" placeholder="Асуултаа бичнэ үү..." autocomplete="off"></textarea>
+      <button id="send" type="button" aria-label="Илгээх">➤</button>
+    </div>
+    <div class="gpt-note">AI алдаж болзошгүй. Ноцтой тохиолдолд мал эмч, эмчид хандаарай.</div>
+  </div>
+</div>
+
+<script>
+  const CSRF = "{{ csrf_token() }}";
+  const messagesEl = document.getElementById("messages");
+  const welcomeEl = document.getElementById("welcome");
+  const inputEl = document.getElementById("input");
+  const sendBtn = document.getElementById("send");
+  let history = [];
+  let busy = false;
+
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Энгийн markdown: **тод**, жагсаалт, догол мөр (аюулгүй: эхлээд escape хийнэ)
+  function render(text) {
+    const lines = esc(text).split("\n");
+    let html = "", list = null;
+    const closeList = () => { if (list) { html += "</" + list + ">"; list = null; } };
+    for (let line of lines) {
+      line = line.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      let m;
+      if ((m = line.match(/^\s*[-*•]\s+(.*)/))) {
+        if (list !== "ul") { closeList(); html += "<ul>"; list = "ul"; }
+        html += "<li>" + m[1] + "</li>";
+      } else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) {
+        if (list !== "ol") { closeList(); html += "<ol>"; list = "ol"; }
+        html += "<li>" + m[1] + "</li>";
+      } else if (line.trim() === "") {
+        closeList();
+      } else {
+        closeList();
+        html += "<p>" + line.replace(/^#+\s*/, "") + "</p>";
+      }
+    }
+    closeList();
+    return html;
+  }
+
+  function scrollDown() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+
+  function addUser(text) {
+    const row = document.createElement("div");
+    row.className = "msg user";
+    const b = document.createElement("div");
+    b.className = "bubble";
+    b.textContent = text;
+    row.appendChild(b);
+    messagesEl.appendChild(row);
+    scrollDown();
+  }
+
+  function addBot() {
+    const row = document.createElement("div");
+    row.className = "msg bot";
+    row.innerHTML = '<div class="avatar">🐑</div><div class="content"><div class="dots"><span></span><span></span><span></span></div></div>';
+    messagesEl.appendChild(row);
+    scrollDown();
+    return row.querySelector(".content");
+  }
+
+  // Үсэг үсгээр гарч ирэх эффект
+  function typeOut(el, text, done) {
+    let i = 0;
+    const step = Math.max(2, Math.ceil(text.length / 120));
+    const timer = setInterval(() => {
+      i += step;
+      if (i >= text.length) {
+        clearInterval(timer);
+        el.innerHTML = render(text);
+        scrollDown();
+        done();
+        return;
+      }
+      el.innerHTML = render(text.slice(0, i));
+      scrollDown();
+    }, 18);
+  }
+
+  function setBusy(v) {
+    busy = v;
+    sendBtn.disabled = v;
+  }
+
+  async function send(textOverride) {
+    const text = (textOverride || inputEl.value).trim();
+    if (!text || busy) return;
+    inputEl.value = "";
+    inputEl.style.height = "auto";
+    if (welcomeEl) welcomeEl.style.display = "none";
+
+    addUser(text);
+    history.push({ role: "user", content: text });
+    setBusy(true);
+    const out = addBot();
+
+    try {
+      const res = await fetch("/api/chat2", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF },
+        body: JSON.stringify({ history })
+      });
+      const data = await res.json();
+      if (data.reply) {
+        history.push({ role: "assistant", content: data.reply });
+        typeOut(out, data.reply, () => { setBusy(false); inputEl.focus(); });
+        return;
+      }
+      out.classList.add("err");
+      out.textContent = data.error || "Алдаа гарлаа.";
+      history.pop();
+    } catch (e) {
+      out.classList.add("err");
+      out.textContent = "Алдаа: " + e.message;
+      history.pop();
+    }
+    setBusy(false);
+    inputEl.focus();
+  }
+
+  // Textarea өндөр автоматаар өснө
+  inputEl.addEventListener("input", () => {
+    inputEl.style.height = "auto";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 160) + "px";
+  });
+
+  // Enter = илгээх, Shift+Enter = шинэ мөр
+  inputEl.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      send();
+    }
+  });
+
+  sendBtn.addEventListener("click", () => send());
+
+  document.querySelectorAll(".sug").forEach(b =>
+    b.addEventListener("click", () => send(b.textContent)));
+
+  document.getElementById("newChat").addEventListener("click", () => {
+    if (busy) return;
+    history = [];
+    messagesEl.querySelectorAll(".msg").forEach(r => r.remove());
+    if (welcomeEl) welcomeEl.style.display = "";
+    inputEl.focus();
+  });
+</script>
+{% endblock %}

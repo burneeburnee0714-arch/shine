@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Профайл{% endblock %}
+{% block content %}
+<h1>Профайл</h1>
+<section class="card">
+  <p><b>Нэр:</b> {{ g.user.full_name }}{% if g.user.is_admin %} <span class="badge tag">Админ</span>{% endif %}</p>
+  <p><b>Утас:</b> {{ g.user.phone }}</p>
+  <p><b>Аймаг / Сум:</b> {{ g.user.aimag or '—' }}{% if g.user.sum %}, {{ g.user.sum }}{% endif %}</p>
+  <p class="muted">Бүртгүүлсэн: {{ g.user.created_at }}</p>
+</section>
+<section class="card" style="margin-top:12px">
+  <div class="row"><b>Видео хичээлийн явц</b><span>{{ done }} / {{ total }}</span></div>
+  <div class="bar"><div style="width: {{ (done / total * 100) | round if total else 0 }}%"></div></div>
+  <a class="btn full" href="{{ url_for('videos') }}">Хичээл үзэх</a>
+</section>
+<a class="btn btn-outline full" href="{{ url_for('logout') }}">Гарах</a>
+{% endblock %}

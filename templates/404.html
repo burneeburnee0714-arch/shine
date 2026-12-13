@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<section class="card center"><h1>{{ title or '404' }}</h1><p>{{ text or 'Хуудас олдсонгүй.' }}</p><a class="btn" href="{{ url_for('index') }}">Нүүр хуудас</a></section>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Өвчний мэдлэгийн сан{% endblock %}
+{% block content %}
+<h1>Өвчний мэдлэгийн сан</h1>
+<div class="chips">
+  <a class="chip {{ 'on' if not risk }}" href="{{ url_for('knowledge') }}">Бүгд</a>
+  {% for r in ['Өндөр','Дунд','Бага'] %}
+    <a class="chip {{ 'on' if risk == r }}" href="{{ url_for('knowledge', risk=r) }}">{{ r }} эрсдэл</a>
+  {% endfor %}
+</div>
+<section class="list">
+  {% for d in diseases %}
+    <a class="card row" data-risk="{{ d.risk }}" href="{{ url_for('disease_detail', disease_id=d.id) }}">
+      <div><h3>{{ d.name }}</h3><p class="muted">Эх уурхай: {{ d.source }}</p></div>
+      <span class="badge risk-{{ d.risk }}">{{ d.risk }}</span>
+    </a>
+  {% else %}
+    <p class="muted">Илэрц олдсонгүй.</p>
+  {% endfor %}
+</section>
+{% endblock %}

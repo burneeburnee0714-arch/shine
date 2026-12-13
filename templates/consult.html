@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Эмчээс зөвлөгөө авах{% endblock %}
+{% block content %}
+<h1>Эмчээс зөвлөгөө авах</h1>
+<section class="card form-card">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Сэдэв
+      <select name="topic" required>
+        <option value="">— сонгох —</option>
+        <option>Хачиг хазсан</option><option>Бруцеллёз</option><option>Боом</option>
+        <option>Малын эм тариа</option><option>Бусад</option>
+      </select>
+    </label>
+    <label>Асуулт
+      <textarea name="message" rows="5" required minlength="10" placeholder="Шинж тэмдэг, нөхцөл байдлаа бичнэ үү..."></textarea>
+    </label>
+    <button class="btn full" type="submit">Илгээх</button>
+  </form>
+  <p class="note">⚠️ Яаралтай тохиолдолд 103 дугаарт залгана уу.</p>
+</section>
+<h2>Миний асуултууд</h2>
+<section class="list">
+  {% for c in history %}
+    <div class="card"><span class="badge tag">{{ c.topic }}</span><p>{{ c.message }}</p><p class="muted">{{ c.created_at }}</p></div>
+  {% else %}
+    <p class="muted">Одоогоор асуулт илгээгээгүй байна.</p>
+  {% endfor %}
+</section>
+{% endblock %}

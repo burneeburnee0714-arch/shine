@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ d.name }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('knowledge') }}">← Буцах</a>
+<section class="card detail">
+  <div class="row"><h1>{{ d.name }}</h1><span class="badge risk-{{ d.risk }}">{{ d.risk }} эрсдэл</span></div>
+  <h3>Хаанаас халдварлах вэ?</h3><p>{{ d.source }}. {{ d.how }}</p>
+  <h3>Шинж тэмдэг</h3><p>{{ d.symptoms }}</p>
+  <h3>Урьдчилан сэргийлэх</h3>
+  <ul>{% for p in d.prevention %}<li>{{ p }}</li>{% endfor %}</ul>
+  <p class="note">⚠️ Шинж тэмдэг илэрвэл эмнэлэгт хандана уу. Энэ мэдээлэл эмчийн үзлэгийг орлохгүй.</p>
+  <a class="btn full" href="{{ url_for('consult') }}">Эмчээс асуух</a>
+</section>
+{% endblock %}

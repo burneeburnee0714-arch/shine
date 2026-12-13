@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Нэвтрэх{% endblock %}
+{% block content %}
+<section class="card form-card">
+  <h1>Нэвтрэх</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Утасны дугаар
+      <input type="tel" name="phone" required maxlength="8" inputmode="numeric" placeholder="99112233">
+    </label>
+    <label>Нууц үг
+      <input type="password" name="password" required>
+    </label>
+    <button class="btn full" type="submit">Нэвтрэх</button>
+  </form>
+  <p class="muted center">Бүртгэлгүй юу? <a href="{{ url_for('register') }}">Бүртгүүлэх</a></p>
+  <p class="muted center"><a href="{{ url_for('admin_login') }}">Админ нэвтрэх</a></p>
+</section>
+{% endblock %}

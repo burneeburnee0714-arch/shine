@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Админ нэвтрэх{% endblock %}
+{% block content %}
+<section class="card form-card" style="border-top:4px solid var(--gold)">
+  <h1>Админ нэвтрэх</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Нэвтрэх нэр
+      <input type="text" name="username" required maxlength="50" autocomplete="username" placeholder="admin">
+    </label>
+    <label>Нууц үг
+      <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button class="btn full" type="submit">Админаар нэвтрэх</button>
+  </form>
+  <p class="muted center"><a href="{{ url_for('login') }}">← Энгийн хэрэглэгчийн нэвтрэлт</a></p>
+</section>
+{% endblock %}

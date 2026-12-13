@@ -1,0 +1,191 @@
+/* Малчин эрүүл мэнд — дизайн систем
+   Өнгө: Хөх тэнгэр (үндсэн), Тал нутгийн ногоон, Алтан шар (онцлох) */
+:root{
+  --sky:#173f7a; --sky-d:#0f2d59; --sky-l:#e6eef8;
+  --steppe:#3b7a4b; --steppe-l:#e4f1e7;
+  --gold:#e5a823; --gold-l:#fff3d4;
+  --red:#b3261e; --red-l:#fde8e6;
+  --bg:#f3f5f2; --card:#fff; --ink:#14202b; --muted:#566673; --line:#d8e0e4;
+  --radius:14px; --radius-s:10px;
+  --serif:"Noto Serif","PT Serif",Georgia,"Times New Roman",serif;
+  --sans:"Noto Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --meander:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 10H4V2H20V10H24M9 10V6H15V10' fill='none' stroke='%23e5a823' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;padding-bottom:84px}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+img,video,iframe{max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;color:var(--ink)}
+h1{font-size:26px;margin:8px 0 14px}
+h2{font-size:20px;margin:28px 0 12px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:4px 0}
+.muted{color:var(--muted);font-size:14px}
+.center{text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* ---------- Дээд мөр ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--sky);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;min-width:0}
+.brand:hover{text-decoration:none}
+.brand-mark{width:38px;height:38px;flex:0 0 38px}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text b{font-family:var(--serif);font-size:20px;letter-spacing:.01em}
+.brand-text small{font-size:12px;color:#c9d9ef;margin-top:3px;font-weight:600}
+.topnav{display:flex;gap:14px;align-items:center}
+.topnav a{color:#fff;font-size:15px}
+.hello{font-size:14px;opacity:.9;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-small{background:var(--gold);color:var(--sky-d)!important;padding:6px 14px;border-radius:999px;font-weight:700}
+.btn-small:hover{text-decoration:none;filter:brightness(1.05)}
+.desk-links{display:none;gap:4px}
+.desk-links a{color:#fff;padding:6px 12px;border-radius:8px;font-size:15px}
+.desk-links a:hover,.desk-links a.active{background:rgba(255,255,255,.14);text-decoration:none}
+
+.container{max-width:780px;margin:0 auto;padding:16px}
+
+/* ---------- Карт, товч ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+a.card{color:var(--ink);display:block}
+a.card:hover{text-decoration:none;border-color:var(--sky)}
+.btn{display:inline-block;background:var(--sky);color:#fff;border:0;border-radius:var(--radius-s);padding:13px 20px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;text-align:center;min-height:48px}
+.btn:hover{background:var(--sky-d);text-decoration:none}
+.btn.full{display:block;width:100%;margin-top:14px}
+.btn-outline{background:transparent;border:2px solid var(--sky);color:var(--sky)}
+.btn-outline:hover{background:var(--sky-l);color:var(--sky-d)}
+.btn-small-dark{background:var(--sky);color:#fff!important;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.btn-danger{background:var(--red)}.btn-danger:hover{background:#7f1a14}
+
+/* ---------- Нүүр: hero ---------- */
+.hero{position:relative;background:var(--sky);color:#fff;border-radius:18px;padding:26px 20px 38px;margin-bottom:18px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--meander) repeat-x;opacity:.95}
+.hero h1{color:#fff;font-size:27px;margin:0 0 10px}
+.hero p{color:#dbe6f5;max-width:46ch}
+.hero-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hero .btn{background:var(--gold);color:var(--sky-d)}
+.hero .btn:hover{filter:brightness(1.06);background:var(--gold)}
+.hero .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.hero .btn-outline:hover{background:rgba(255,255,255,.12)}
+
+.alert-103{display:flex;gap:12px;align-items:center;background:var(--red-l);border:1px solid #f0b8b3;color:#7a1710;border-radius:var(--radius);padding:12px 14px;margin-bottom:18px}
+.alert-103 b{font-size:22px;font-family:var(--serif);white-space:nowrap}
+.alert-103 span{font-size:15px;line-height:1.4}
+
+/* ---------- Үндсэн цэс (4 хэсэг) ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature{display:flex;flex-direction:column;gap:8px;text-align:left}
+.feature .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:var(--sky-l)}
+.feature:nth-child(2) .icon{background:var(--steppe-l)}
+.feature:nth-child(3) .icon{background:var(--gold-l)}
+.feature:nth-child(4) .icon{background:var(--red-l)}
+.feature p{color:var(--muted);font-size:14px;line-height:1.4}
+
+/* ---------- Жагсаалт ---------- */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tip{display:flex;gap:14px;align-items:flex-start;border-left:4px solid var(--gold)}
+.tip .icon{font-size:26px;line-height:1.2}
+.card.row[data-risk]{border-left:5px solid var(--line)}
+.card.row[data-risk="Өндөр"]{border-left-color:var(--red)}
+.card.row[data-risk="Дунд"]{border-left-color:var(--gold)}
+.card.row[data-risk="Бага"]{border-left-color:var(--steppe)}
+.badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.risk-Өндөр{background:var(--red-l);color:#8f1c14}
+.risk-Дунд{background:var(--gold-l);color:#7a5200}
+.risk-Бага{background:var(--steppe-l);color:#1f5a30}
+.tag{background:var(--sky-l);color:var(--sky-d)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit}
+.chip:hover{text-decoration:none;border-color:var(--sky)}
+.chip.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.back{display:inline-block;margin-bottom:10px;font-weight:600}
+
+/* ---------- Өвчний дэлгэрэнгүй ---------- */
+.detail h3{margin-top:18px;color:var(--sky-d)}
+.detail ul{padding-left:22px;margin:6px 0}.detail li{margin-bottom:6px}
+.detail .row h1{margin:0}
+
+/* ---------- Форм ---------- */
+.form-card label{display:block;margin-bottom:14px;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #bccad1;border-radius:var(--radius-s);font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0;border-color:var(--sky)}
+.flash{padding:12px 14px;border-radius:var(--radius-s);margin-bottom:12px;font-size:15px;border:1px solid transparent}
+.flash.success{background:var(--steppe-l);color:#1f5a30;border-color:#bfe0c7}
+.flash.danger{background:var(--red-l);color:#8f1c14;border-color:#f0b8b3}
+.flash.warning{background:var(--gold-l);color:#7a5200;border-color:#f0d58a}
+.note{background:var(--gold-l);border-radius:var(--radius-s);padding:10px 12px;font-size:14px;margin-top:14px}
+
+/* ---------- Видео ---------- */
+.video{display:flex;gap:14px;align-items:center}
+.thumb{width:92px;height:66px;border-radius:12px;background:var(--sky);color:#fff;display:grid;place-items:center;font-size:22px;flex-shrink:0;border-bottom:4px solid var(--gold)}
+.video .thumb{font-size:22px}
+.progress{margin-bottom:14px}
+.bar{height:10px;background:#e1e8eb;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar div{height:100%;background:var(--steppe);border-radius:999px}
+.player{width:100%;border-radius:12px;margin:10px 0;background:#000}
+.player-wrap{position:relative;padding-top:56.25%;margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
+.player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.placeholder{background:var(--sky-l);color:var(--ink);padding:30px 16px;text-align:center;border-radius:12px}
+.steps{padding-left:24px}.steps li{margin-bottom:10px}
+
+/* ---------- Доод цэс (утас) ---------- */
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+.bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);padding:4px 0;min-height:52px;justify-content:center}
+.bottomnav a:hover{text-decoration:none}
+.bottomnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottomnav a.active{color:var(--sky);font-weight:700}
+.bottomnav a.active::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--gold);margin-bottom:2px}
+
+/* ---------- AI чат ---------- */
+.gpt{display:flex;flex-direction:column;height:calc(100vh - 190px);height:calc(100dvh - 190px);min-height:380px;max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.gpt-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sky-l)}
+.gpt-title{font-family:var(--serif);font-weight:700;color:var(--sky-d)}
+.gpt-new{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;font-family:inherit}
+.gpt-new:hover{border-color:var(--sky)}
+.gpt-messages{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:18px}
+.gpt-welcome{margin:auto;text-align:center;padding:12px}
+.gpt-logo{font-size:44px}
+.gpt-welcome h2{margin:6px 0 4px;font-size:22px}
+.gpt-welcome p{color:var(--muted);margin:0 0 16px}
+.gpt-sugs{display:flex;flex-direction:column;gap:8px;max-width:440px;margin:0 auto}
+.sug{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;text-align:left;cursor:pointer;font-size:15px;color:var(--ink);font-family:inherit}
+.sug:hover{background:var(--sky-l);border-color:var(--sky)}
+.msg{display:flex;gap:10px}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{background:var(--sky);color:#fff;padding:10px 16px;border-radius:18px 18px 4px 18px;max-width:82%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot .avatar{flex:0 0 34px;height:34px;width:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:18px}
+.msg.bot .content{flex:1;min-width:0;line-height:1.65;padding-top:3px;overflow-wrap:anywhere}
+.content p{margin:0 0 10px}
+.content ul,.content ol{margin:0 0 10px;padding-left:22px}
+.content li{margin-bottom:4px}
+.content.err{color:var(--red)}
+.dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:#8a98a2;animation:blink 1.2s infinite ease-in-out}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.gpt-inputwrap{padding:8px 12px 6px;border-top:1px solid var(--line)}
+.gpt-input{display:flex;align-items:flex-end;gap:8px;border:1px solid #bccad1;border-radius:24px;padding:6px 8px 6px 16px;background:#fff}
+.gpt-input:focus-within{border-color:var(--sky);box-shadow:0 0 0 3px rgba(229,168,35,.45)}
+.gpt-input textarea{flex:1;border:0;outline:0;resize:none;font-size:16px;line-height:1.4;max-height:160px;padding:8px 0;margin:0;font-family:inherit;background:transparent;box-shadow:none;border-radius:0}
+.gpt-input textarea:focus{outline:0}
+.gpt-input button{width:40px;height:40px;border:0;border-radius:50%;background:var(--sky);color:#fff;font-size:16px;cursor:pointer;flex:0 0 40px}
+.gpt-input button:disabled{background:#c3ccd2;cursor:not-allowed}
+.gpt-note{text-align:center;font-size:12px;color:var(--muted);padding:6px 0 0}
+
+/* ---------- Том дэлгэц ---------- */
+@media (min-width:860px){
+  body{padding-bottom:24px}
+  .bottomnav{display:none}
+  .desk-links{display:flex}
+  .container{padding:24px 16px}
+  .hero{padding:36px 32px 48px}
+  .hero h1{font-size:34px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .gpt{height:calc(100vh - 150px);height:calc(100dvh - 150px)}
+}
+@media (max-width:360px){
+  body{font-size:16px}.hello{display:none}.grid{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

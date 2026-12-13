@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ v.title }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('videos') }}">← Бүх хичээл</a>
+<section class="card">
+  <span class="badge tag">{{ v.category }}</span>
+  <h1>{{ v.title }}</h1>
+  {% if v.file_url %}
+    <video class="player" controls preload="metadata" src="{{ v.file_url }}"></video>
+  {% elif v.youtube_id %}
+    <div class="player-wrap"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.youtube_id }}" title="{{ v.title }}" allowfullscreen loading="lazy"></iframe></div>
+  {% else %}
+    <div class="player placeholder">🎬 Видео удахгүй нэмэгдэнэ. Доорх алхмуудыг уншиж болно.</div>
+  {% endif %}
+  {% if v.description %}<p>{{ v.description }}</p>{% endif %}
+
+  {% if v.steps_list %}
+    <h2>Гол алхмууд</h2>
+    <ol class="steps">{% for s in v.steps_list %}<li>{{ s }}</li>{% endfor %}</ol>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('video_watched', video_id=v.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn full {{ 'btn-outline' if v.watched }}" type="submit">{{ '✓ Үзсэн (буцаах)' if v.watched else 'Үзсэн гэж тэмдэглэх' }}</button>
+  </form>
+  <p class="note">⚠️ Энэ хичээл нь ерөнхий мэдээлэл. Шинж тэмдэг илэрвэл эмнэлэгт хандана уу.</p>
+  {% if g.user.is_admin %}
+    <form method="post" action="{{ url_for('video_delete', video_id=v.id) }}" onsubmit="return confirm('Энэ хичээлийг устгах уу?')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-danger full" type="submit">Устгах (админ)</button>
+    </form>
+  {% endif %}
+</section>
+{% if related %}
+  <h2>Холбоотой хичээл</h2>
+  <section class="list">
+    {% for r in related %}
+      <a class="card row" href="{{ url_for('video_detail', video_id=r.id) }}"><h3>{{ r.title }}</h3><span class="muted">{{ r.duration }}</span></a>
+    {% endfor %}
+  </section>
+{% endif %}
+{% endblock %}

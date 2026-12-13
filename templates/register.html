@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Бүртгүүлэх{% endblock %}
+{% block content %}
+<section class="card form-card">
+  <h1>Бүртгүүлэх</h1>
+  <form method="post" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Овог, нэр
+      <input type="text" name="full_name" value="{{ form.full_name }}" required minlength="2">
+    </label>
+    <label>Утасны дугаар
+      <input type="tel" name="phone" value="{{ form.phone }}" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" placeholder="99112233">
+    </label>
+    <label>Аймаг / Хот
+      <select name="aimag" id="aimag" required>
+        <option value="">— аймгаа сонгох —</option>
+        {% for a in aimag_sum %}<option value="{{ a }}" {{ 'selected' if form.aimag == a }}>{{ a }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Сум / Дүүрэг
+      <select name="sum" id="sum" required disabled>
+        <option value="">— эхлээд аймгаа сонгоно уу —</option>
+      </select>
+    </label>
+    <label id="sum-other-wrap" hidden>Сумын нэр
+      <input type="text" name="sum_other" id="sum_other" value="{{ form.sum_other }}" placeholder="Сумын нэрээ бичнэ үү">
+    </label>
+    <label>Нууц үг
+      <input type="password" name="password" required minlength="6">
+    </label>
+    <label>Нууц үг давтах
+      <input type="password" name="confirm" required minlength="6">
+    </label>
+    <button class="btn full" type="submit">Бүртгүүлэх</button>
+  </form>
+  <p class="muted center">Бүртгэлтэй юу? <a href="{{ url_for('login') }}">Нэвтрэх</a></p>
+</section>
+<script>
+const DATA = {{ aimag_sum|tojson }};
+const OTHER = {{ other|tojson }};
+const selectedSum = {{ form.sum|tojson }};
+const aimagEl = document.getElementById('aimag'), sumEl = document.getElementById('sum');
+const otherWrap = document.getElementById('sum-other-wrap'), otherInput = document.getElementById('sum_other');
+
+function fillSums() {
+  const list = DATA[aimagEl.value];
+  sumEl.innerHTML = '';
+  if (!list) {
+    sumEl.disabled = true;
+    sumEl.innerHTML = '<option value="">— эхлээд аймгаа сонгоно уу —</option>';
+    toggleOther(); return;
+  }
+  sumEl.disabled = false;
+  sumEl.add(new Option('— сумаа сонгох —', ''));
+  list.forEach(s => sumEl.add(new Option(s, s)));
+  sumEl.add(new Option(OTHER, OTHER));
+  if (selectedSum && (list.includes(selectedSum) || selectedSum === OTHER)) sumEl.value = selectedSum;
+  toggleOther();
+}
+function toggleOther() {
+  const show = sumEl.value === OTHER;
+  otherWrap.hidden = !show;
+  otherInput.required = show;
+}
+aimagEl.addEventListener('change', () => { sumEl.dataset.touched = '1'; fillSums(); });
+sumEl.addEventListener('change', toggleOther);
+fillSums();
+</script>
+{% endblock %}

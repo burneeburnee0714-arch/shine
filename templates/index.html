@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Малчдад зориулсан эрүүл мэндийн боловсрол</h1>
+  <p>Зооноз өвчин, хачигт халдвараас өөрийгөө болон гэр бүлээ хамгаалах ойлгомжтой зөвлөгөө.</p>
+  {% if not g.user %}
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('register') }}">Бүртгүүлэх</a>
+      <a class="btn btn-outline" href="{{ url_for('login') }}">Нэвтрэх</a>
+    </div>
+  {% endif %}
+</section>
+
+<div class="alert-103" role="note">
+  <b>103</b>
+  <span>Яаралтай тохиолдолд (өндөр халуурах, ухаан алдах, хачиг хазсан газар хавдах) шууд залгана уу.</span>
+</div>
+
+<section class="grid">
+  <a class="card feature" href="{{ url_for('knowledge') }}"><div class="icon">🦠</div><h3>Өвчин таних</h3><p>Өвчний мэдлэгийн сан</p></a>
+  <a class="card feature" href="{{ url_for('chat') }}"><div class="icon">🤖</div><h3>AI зөвлөх</h3><p>Асуултдаа хариу аваарай</p></a>
+  <a class="card feature" href="{{ url_for('videos') }}"><div class="icon">🎬</div><h3>Видео заавар</h3><p>Богино хичээлүүд</p></a>
+  <a class="card feature" href="{{ url_for('consult') }}"><div class="icon">👨‍⚕️</div><h3>Эмчээс асуух</h3><p>Онлайн зөвлөгөө</p></a>
+</section>
+
+<h2>Тэргүүлэх зөвлөмж</h2>
+<section class="list">
+  {% for icon, title, text in tips %}
+    <div class="card tip"><div class="icon">{{ icon }}</div><div><h3>{{ title }}</h3><p>{{ text }}</p></div></div>
+  {% endfor %}
+</section>
+
+{% if g.user and latest %}
+<h2>Видео хичээлүүд</h2>
+<section class="list">
+  {% for v in latest %}
+    <a class="card video" href="{{ url_for('video_detail', video_id=v.id) }}">
+      <div class="thumb">{{ '✓' if v.watched else '▶' }}</div>
+      <div><span class="badge tag">{{ v.category }}</span><h3>{{ v.title }}</h3><p class="muted">{{ v.duration }}</p></div>
+    </a>
+  {% endfor %}
+</section>
+{% endif %}
+
+<h2>Эрсдэлтэй өвчнүүд</h2>
+<section class="list">
+  {% for d in diseases %}
+    <a class="card row" data-risk="{{ d.risk }}" href="{{ url_for('disease_detail', disease_id=d.id) }}">
+      <div><h3>{{ d.name }}</h3><p class="muted">{{ d.source }}</p></div>
+      <span class="badge risk-{{ d.risk }}">{{ d.risk }}</span>
+    </a>
+  {% endfor %}
+</section>
+{% endblock %}

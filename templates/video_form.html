@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Видео хичээл нэмэх{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('videos') }}">← Буцах</a>
+<h1>Видео хичээл нэмэх</h1>
+<section class="card form-card">
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Гарчиг
+      <input type="text" name="title" value="{{ form.title }}" required minlength="3">
+    </label>
+    <label>Ангилал
+      <select name="category" required>
+        <option value="">— сонгох —</option>
+        {% for c in categories %}<option {{ 'selected' if form.category == c }}>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Богино тайлбар
+      <input type="text" name="description" value="{{ form.description }}">
+    </label>
+    <label>Хугацаа (жишээ: 3:00)
+      <input type="text" name="duration" value="{{ form.duration }}" maxlength="8">
+    </label>
+    <label>YouTube холбоос (заавал биш)
+      <input type="url" name="youtube" value="{{ form.youtube }}" placeholder="https://www.youtube.com/watch?v=...">
+    </label>
+    <label>эсвэл видео файл (.mp4, .webm — 300MB хүртэл)
+      <input type="file" name="file" accept=".mp4,.webm,video/mp4,video/webm">
+    </label>
+    <label>Гол алхмууд (мөр бүрт нэг алхам)
+      <textarea name="steps" rows="6" placeholder="1-р алхам&#10;2-р алхам">{{ form.steps }}</textarea>
+    </label>
+    <button class="btn full" type="submit">Хадгалах</button>
+  </form>
+</section>
+{% endblock %}

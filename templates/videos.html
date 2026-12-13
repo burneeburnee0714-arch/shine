@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Видео сургалт{% endblock %}
+{% block content %}
+<div class="row"><h1>Видео сургалт</h1>
+  {% if g.user.is_admin %}<a class="btn btn-small-dark" href="{{ url_for('video_new') }}">+ Нэмэх</a>{% endif %}
+</div>
+<div class="card progress">
+  <div class="row"><b>Миний явц</b><span>{{ done }} / {{ total }} үзсэн</span></div>
+  <div class="bar"><div style="width: {{ (done / total * 100) | round if total else 0 }}%"></div></div>
+</div>
+<div class="chips">
+  <a class="chip {{ 'on' if not cat }}" href="{{ url_for('videos') }}">Бүгд</a>
+  {% for c in categories %}<a class="chip {{ 'on' if cat == c }}" href="{{ url_for('videos', cat=c) }}">{{ c }}</a>{% endfor %}
+</div>
+<section class="list">
+  {% for v in videos %}
+    <a class="card video" href="{{ url_for('video_detail', video_id=v.id) }}">
+      <div class="thumb">{{ '✓' if v.watched else '▶' }}</div>
+      <div>
+        <span class="badge tag">{{ v.category }}</span>
+        <h3>{{ v.title }}</h3>
+        <p class="muted">{{ v.duration or '' }}{% if not v.has_media %} · текст хичээл{% endif %}{% if v.watched %} · үзсэн{% endif %}</p>
+      </div>
+    </a>
+  {% else %}
+    <p class="muted">Энэ ангилалд хичээл алга.</p>
+  {% endfor %}
+</section>
+{% endblock %}
